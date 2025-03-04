@@ -142,7 +142,6 @@ int main(int argc, char **argv)
     else
     {
         input = stdin;
-        printf("stdin");
     }
 
     char buf[MAX_STRLEN + 2];

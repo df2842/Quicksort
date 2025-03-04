@@ -168,5 +168,6 @@ int main(int argc, char **argv)
         free_string_array(array, len);
     }
 
+    fclose(input);
     return EXIT_SUCCESS;
 }

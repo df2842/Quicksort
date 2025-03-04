@@ -17,8 +17,17 @@ static void quicksort_helper(void *array, int left, int right, size_t elem_sz,
  * bytes have been swapped. For example, if ints are passed in, size will be 4
  * and this function will swap 4 bytes starting at a and b pointers.
  */
-static void swap(void *a, void *b, size_t size) {
-    // TODO
+static void swap(void *a, void *b, size_t size)
+{
+    char *ca = (char *)a;
+    char *cb = (char *)b;
+
+    for (; size > 0; size--)
+    {
+        char temp = *ca;
+        *ca++ = *cb;
+        *cb++ = temp;
+    }
 }
 
 /**
@@ -28,8 +37,23 @@ static void swap(void *a, void *b, size_t size) {
  * elements greater than or equal to the pivot should be to its right.
  */
 static int lomuto(void *array, int left, int right, size_t elem_sz,
-                  int (*cmp) (const void*, const void*)) {
-    // TODO
+                  int (*cmp) (const void*, const void*))
+{
+    void *p = (void *)((char *)array + (left * elem_sz));
+    int s = left;
+
+    for (int i = left + 1; i <= right; i++)
+    {
+        void *cur = (void *)((char *)array + (i * elem_sz));
+        if (cmp(cur, p) < 0)
+        {
+            s++;
+            swap((void *)((char *)array + (s * elem_sz)), cur, elem_sz);
+        }
+    }
+
+    swap(p, (void *)((char *)array + (s * elem_sz)), elem_sz);
+    return s;
 }
 
 /**
@@ -39,6 +63,38 @@ static int lomuto(void *array, int left, int right, size_t elem_sz,
  * right index values.
  */
 static void quicksort_helper(void *array, int left, int right, size_t elem_sz,
-                             int (*cmp) (const void*, const void*)) {
-    // TODO
+                             int (*cmp) (const void*, const void*))
+{
+    if (left < right)
+    {
+        int s = lomuto(array, left, right, elem_sz, cmp);
+        quicksort_helper(array, left, s - 1, elem_sz, cmp);
+        quicksort_helper(array, s + 1, right, elem_sz, cmp);
+    }
 }
+
+/**
+ * Compares two integers passed in as void pointers and returns an integer
+ * representing their ordering.
+ * First casts the void pointers to int pointers.
+ * Returns:
+ * -- 0 if the integers are equal
+ * -- 1 if the first integer is greater
+ * -- -1 if the second integer is greater
+ */
+int int_cmp(const void *a, const void *b)
+{
+    int *ia = (int *)a;
+    int *ib = (int *)b;
+
+    if (*ia < *ib)
+    {
+        return -1;
+    }
+    if (*ia > *ib)
+    {
+        return 1;
+    }
+    return 0;
+}
+

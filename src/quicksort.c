@@ -98,3 +98,51 @@ int int_cmp(const void *a, const void *b)
     return 0;
 }
 
+/**
+ * Compares two doubles passed in as void pointers and returns an integer
+ * representing their ordering.
+ * First casts the void pointers to double pointers.
+ * Returns:
+ * -- 0 if the doubles are equal
+ * -- 1 if the first double is greater
+ * -- -1 if the second double is greater
+ */
+int dbl_cmp(const void *a, const void *b)
+{
+    double *da = (double *)a;
+    double *db = (double *)b;
+
+    if (*da < *db)
+    {
+        return -1;
+    }
+    if (*da > *db)
+    {
+        return 1;
+    }
+    return 0;
+}
+
+/**
+ * Compares two char arrays passed in as void pointers and returns an integer
+ * representing their ordering.
+ * First casts the void pointers to char* pointers (i.e. char **).
+ * Returns the result of calling strcmp on them.
+ */
+int str_cmp(const void *a, const void *b)
+{
+    char **sa = (char **)a;
+    char **sb = (char **)b;
+
+    return strcmp(*sa, *sb);
+}
+
+/**
+ * Quicksort function exposed to the user.
+ * Calls quicksort_helper with left = 0 and right = len - 1.
+ */
+void quicksort(void *array, size_t len, size_t elem_sz,
+               int (*cmp) (const void*, const void*))
+{
+    quicksort_helper(array, 0, len - 1, elem_sz, cmp);
+}

@@ -8,7 +8,85 @@
 #define MAX_STRLEN     64 // Not including '\0' or '\n'
 #define MAX_ELEMENTS 1024
 
+void free_string_array(char **array, int len)
+{
+    while (len-- > 0)
+    {
+        free(*array++);
+    }
+}
 
+int parse_integers(int *array, char *buf, FILE *input)
+{
+    int len = 0;
+    while (fgets(buf, MAX_STRLEN + 2, input))
+    {
+        *strchr(buf, '\n') = '\0';
+
+        char *endptr;
+        array[len++] = (int)strtol(buf, &endptr, 10);
+    }
+
+    return len;
+}
+
+int parse_doubles(double *array, char *buf, FILE *input)
+{
+    int len = 0;
+    while (fgets(buf, MAX_STRLEN + 2, input))
+    {
+        *strchr(buf, '\n') = '\0';
+
+        char *endptr;
+        array[len++] = strtod(buf, &endptr);
+    }
+
+    return len;
+}
+
+int parse_strings(char **array, char *buf, FILE *input)
+{
+    int len = 0;
+    while (fgets(buf, MAX_STRLEN + 2, input))
+    {
+        *strchr(buf, '\n') = '\0';
+
+        array[len] = malloc((strlen(buf) + 1) * sizeof(char));
+        if (!array[len])
+        {
+            fprintf(stderr, "Error: malloc failed.\n");
+            free_string_array(array, len);
+            exit(EXIT_FAILURE);
+        }
+        strcpy(array[len++], buf);
+    }
+
+    return len;
+}
+
+void print_integers(int *array, int len)
+{
+    while (len-- > 0)
+    {
+        printf("%d\n", *array++);
+    }
+}
+
+void print_doubles(double *array, int len)
+{
+    while (len-- > 0)
+    {
+        printf("%f\n", *array++);
+    }
+}
+
+void print_strings(char **array, int len)
+{
+    while (len-- > 0)
+    {
+        printf("%s\n", *array++);
+    }
+}
 
 int main(int argc, char **argv)
 {
